@@ -1,0 +1,81 @@
+participant_id,track,group,trial,scenario,domain,layout,mod_correct,answer,response_correct,rt_ms,tab_switches,prog_experience,diff_familiarity,timestamp
+P7K3QX,code,A,1,4,3,U,0,No,1,9120,0,1-3 years,Used a few times,2026-12-16T10:02:11.532Z
+P7K3QX,code,A,2,1,0,U,1,Yes,1,6240,0,1-3 years,Used a few times,2026-12-16T10:02:18.011Z
+P7K3QX,code,A,3,3,2,S,1,No,0,11870,1,1-3 years,Used a few times,2026-12-16T10:02:30.164Z
+P7K3QX,code,A,4,2,1,S,0,No,1,8350,0,1-3 years,Used a few times,2026-12-16T10:02:38.790Z
+PXAJI0,text,A,1,2,1,U,0,Yes,0,11563,1,None,Use occasionally,2026-12-16T10:16:05.604Z
+PXAJI0,text,A,2,3,2,S,0,No,1,11067,1,None,Use occasionally,2026-12-16T10:16:17.235Z
+PXAJI0,text,A,3,1,0,S,0,Yes,0,9702,1,None,Use occasionally,2026-12-16T10:16:27.229Z
+PXAJI0,text,A,4,4,3,U,0,Yes,0,8997,0,None,Use occasionally,2026-12-16T10:16:36.423Z
+PNMMJB,text,A,1,3,2,U,0,Yes,0,11657,0,None,Use frequently,2026-12-16T10:26:39.731Z
+PNMMJB,text,A,2,2,1,U,1,Yes,1,8147,0,None,Use frequently,2026-12-16T10:26:48.222Z
+PNMMJB,text,A,3,1,0,S,1,No,0,11447,1,None,Use frequently,2026-12-16T10:26:59.902Z
+PNMMJB,text,A,4,4,3,S,1,No,0,7956,1,None,Use frequently,2026-12-16T10:27:08.367Z
+P7XVG0,code,A,1,2,1,U,0,No,1,9526,1,1-3 years,Never used,2026-12-16T10:32:09.119Z
+P7XVG0,code,A,2,1,0,S,0,Yes,0,10886,1,1-3 years,Never used,2026-12-16T10:32:20.263Z
+P7XVG0,code,A,3,4,3,U,1,No,0,11506,1,1-3 years,Never used,2026-12-16T10:32:31.992Z
+P7XVG0,code,A,4,3,2,S,1,Yes,1,8260,1,1-3 years,Never used,2026-12-16T10:32:40.784Z
+PV6OH9,text,A,1,2,1,U,0,No,1,9366,1,3-5 years,Use occasionally,2026-12-16T10:43:40.212Z
+PV6OH9,text,A,2,3,2,S,1,Yes,1,11812,0,3-5 years,Use occasionally,2026-12-16T10:43:52.523Z
+PV6OH9,text,A,3,4,3,S,1,No,0,7153,1,3-5 years,Use occasionally,2026-12-16T10:44:00.048Z
+PV6OH9,text,A,4,1,0,U,0,No,1,6266,1,3-5 years,Use occasionally,2026-12-16T10:44:06.720Z
+P1SDW4,text,A,1,3,2,S,1,Yes,1,7156,1,None,Used a few times,2026-12-16T10:55:18.415Z
+P1SDW4,text,A,2,1,0,U,1,Yes,1,6714,0,None,Used a few times,2026-12-16T10:55:25.728Z
+P1SDW4,text,A,3,4,3,S,0,Yes,0,10221,0,None,Used a few times,2026-12-16T10:55:36.488Z
+P1SDW4,text,A,4,2,1,U,0,Yes,0,11644,1,None,Used a few times,2026-12-16T10:55:48.563Z
+PFSV87,text,A,1,1,0,U,0,Yes,0,8080,0,Less than 1 year,Use occasionally,2026-12-16T11:02:03.734Z
+PFSV87,text,A,2,2,1,U,1,Yes,1,11059,0,Less than 1 year,Use occasionally,2026-12-16T11:02:15.244Z
+PFSV87,text,A,3,3,2,S,0,Yes,0,6821,0,Less than 1 year,Use occasionally,2026-12-16T11:02:22.332Z
+PFSV87,text,A,4,4,3,S,0,Yes,0,8946,0,Less than 1 year,Use occasionally,2026-12-16T11:02:31.691Z
+PIYHE7,code,A,1,1,0,S,1,No,0,9709,1,Less than 1 year,Used a few times,2026-12-16T11:14:40.218Z
+PIYHE7,code,A,2,3,2,S,1,Yes,1,11756,0,Less than 1 year,Used a few times,2026-12-16T11:14:52.155Z
+PIYHE7,code,A,3,4,3,U,1,No,0,7135,0,Less than 1 year,Used a few times,2026-12-16T11:14:59.538Z
+PIYHE7,code,A,4,2,1,U,0,No,1,7388,1,Less than 1 year,Used a few times,2026-12-16T11:15:07.169Z
+PKI7P5,text,A,1,2,1,U,1,Yes,1,9525,0,3-5 years,Never used,2026-12-16T11:25:46.269Z
+PKI7P5,text,A,2,3,2,S,0,No,1,6257,1,3-5 years,Never used,2026-12-16T11:25:52.811Z
+PKI7P5,text,A,3,4,3,S,1,No,0,9705,1,3-5 years,Never used,2026-12-16T11:26:02.745Z
+PKI7P5,text,A,4,1,0,U,0,No,1,8023,0,3-5 years,Never used,2026-12-16T11:26:11.214Z
+P0CLBR,text,A,1,2,1,U,1,Yes,1,10906,0,None,Never used,2026-12-16T11:36:56.327Z
+P0CLBR,text,A,2,3,2,S,0,Yes,0,9674,1,None,Never used,2026-12-16T11:37:06.284Z
+P0CLBR,text,A,3,4,3,S,0,No,1,8195,1,None,Never used,2026-12-16T11:37:14.831Z
+P0CLBR,text,A,4,1,0,U,0,No,1,9985,1,None,Never used,2026-12-16T11:37:25.350Z
+P7AWUD,code,B,1,4,3,S,1,Yes,1,9829,1,1-3 years,Use frequently,2026-12-16T11:48:09.845Z
+P7AWUD,code,B,2,2,1,U,0,No,1,11674,0,1-3 years,Use frequently,2026-12-16T11:48:22.118Z
+P7AWUD,code,B,3,1,0,S,0,No,1,7185,0,1-3 years,Use frequently,2026-12-16T11:48:29.833Z
+P7AWUD,code,B,4,3,2,U,0,No,1,8548,0,1-3 years,Use frequently,2026-12-16T11:48:38.898Z
+PMY4SJ,text,B,1,3,2,S,1,Yes,1,9859,1,None,Never used,2026-12-16T11:51:15.494Z
+PMY4SJ,text,B,2,1,0,S,0,Yes,0,6856,0,None,Never used,2026-12-16T11:51:22.779Z
+PMY4SJ,text,B,3,2,1,U,0,No,1,11011,0,None,Never used,2026-12-16T11:51:34.160Z
+PMY4SJ,text,B,4,4,3,U,0,Yes,0,8765,1,None,Never used,2026-12-16T11:51:43.482Z
+P8BMYY,code,B,1,2,1,S,1,Yes,1,7709,1,Less than 1 year,Used a few times,2026-12-16T12:00:05.067Z
+P8BMYY,code,B,2,1,0,S,1,Yes,1,8425,0,Less than 1 year,Used a few times,2026-12-16T12:00:14.045Z
+P8BMYY,code,B,3,3,2,U,0,No,1,6557,1,Less than 1 year,Used a few times,2026-12-16T12:00:20.865Z
+P8BMYY,code,B,4,4,3,U,0,No,1,9104,1,Less than 1 year,Used a few times,2026-12-16T12:00:30.539Z
+P2IAGL,text,B,1,1,0,U,1,Yes,1,10996,1,1-3 years,Use frequently,2026-12-16T12:04:54.352Z
+P2IAGL,text,B,2,2,1,S,0,Yes,0,11127,1,1-3 years,Use frequently,2026-12-16T12:05:05.805Z
+P2IAGL,text,B,3,4,3,U,1,No,0,11206,0,1-3 years,Use frequently,2026-12-16T12:05:17.358Z
+P2IAGL,text,B,4,3,2,S,0,No,1,6603,1,1-3 years,Use frequently,2026-12-16T12:05:24.111Z
+PS3Y70,code,B,1,4,3,U,1,No,0,11703,1,1-3 years,Use frequently,2026-12-16T12:11:17.793Z
+PS3Y70,code,B,2,2,1,U,1,No,0,8662,0,1-3 years,Use frequently,2026-12-16T12:11:26.703Z
+PS3Y70,code,B,3,3,2,S,1,No,0,11788,0,1-3 years,Use frequently,2026-12-16T12:11:38.956Z
+PS3Y70,code,B,4,1,0,S,1,No,0,10728,0,1-3 years,Use frequently,2026-12-16T12:11:49.989Z
+PKPUXQ,text,B,1,2,1,S,0,Yes,0,11751,1,1-3 years,Use occasionally,2026-12-16T12:22:01.011Z
+PKPUXQ,text,B,2,1,0,S,0,Yes,0,7447,0,1-3 years,Use occasionally,2026-12-16T12:22:08.631Z
+PKPUXQ,text,B,3,3,2,U,0,No,1,11247,0,1-3 years,Use occasionally,2026-12-16T12:22:20.261Z
+PKPUXQ,text,B,4,4,3,U,1,Yes,1,9385,1,1-3 years,Use occasionally,2026-12-16T12:22:30.000Z
+PIXA11,code,B,1,3,2,U,0,No,1,7332,1,Less than 1 year,Use occasionally,2026-12-16T12:26:50.446Z
+PIXA11,code,B,2,4,3,S,1,No,0,11258,1,Less than 1 year,Use occasionally,2026-12-16T12:27:02.279Z
+PIXA11,code,B,3,1,0,S,1,Yes,1,10128,1,Less than 1 year,Use occasionally,2026-12-16T12:27:12.689Z
+PIXA11,code,B,4,2,1,U,0,No,1,10510,1,Less than 1 year,Use occasionally,2026-12-16T12:27:23.669Z
+PIPZIM,text,B,1,3,2,S,0,No,1,9579,1,3-5 years,Use frequently,2026-12-16T12:37:55.587Z
+PIPZIM,text,B,2,4,3,U,1,No,0,6750,0,3-5 years,Use frequently,2026-12-16T12:38:02.913Z
+PIPZIM,text,B,3,1,0,S,1,No,0,11024,0,3-5 years,Use frequently,2026-12-16T12:38:14.525Z
+PIPZIM,text,B,4,2,1,U,1,No,0,6288,1,3-5 years,Use frequently,2026-12-16T12:38:21.115Z
+P148P0,text,B,1,3,2,U,0,No,1,8993,1,5+ years,Use frequently,2026-12-16T12:49:47.204Z
+P148P0,text,B,2,1,0,S,0,No,1,7285,0,5+ years,Use frequently,2026-12-16T12:49:54.840Z
+P148P0,text,B,3,4,3,U,0,Yes,0,11505,1,5+ years,Use frequently,2026-12-16T12:50:06.564Z
+P148P0,text,B,4,2,1,S,1,Yes,1,6651,1,5+ years,Use frequently,2026-12-16T12:50:13.559Z
+PLQM5K,code,B,1,3,2,S,0,Yes,0,6494,0,5+ years,Never used,2026-12-16T12:59:04.058Z
+PLQM5K,code,B,2,4,3,S,0,Yes,0,11329,0,5+ years,Never used,2026-12-16T12:59:15.659Z
+PLQM5K,code,B,3,2,1,U,0,No,1,11724,0,5+ years,Never used,2026-12-16T12:59:27.821Z
+PLQM5K,code,B,4,1,0,U,0,No,1,8339,1,5+ years,Never used,2026-12-16T12:59:36.395Z

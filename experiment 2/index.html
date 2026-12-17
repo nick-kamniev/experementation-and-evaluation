@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviewing proposed changes</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1b1f24;--mut:#667085;--card:#f3f5f8;--del:#fde8e8;--add:#e3f4e8;--ac:#1b2f4b;--bd:#d6dbe3}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e9ecef;--mut:#9aa4b2;--card:#1f242c;--del:#4b2225;--add:#1e3d2b;--ac:#3b5f94;--bd:#38404c}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:800px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.5rem}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:14px 0}
+button{font:inherit;padding:10px 24px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;margin-right:10px}
+label{display:block;margin:14px 0 4px;font-weight:600}select{font:inherit;padding:6px;max-width:100%}
+.box{border:1px solid var(--bd);border-radius:8px;overflow-x:auto;margin:10px 0}
+.ln{display:flex;padding:2px 10px;white-space:pre-wrap}.ln i{width:1.6em;flex:none;font-style:normal;color:var(--mut)}
+.code .ln{font:14px/1.6 ui-monospace,Consolas,monospace}
+.del{background:var(--del)}.add{background:var(--add)}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sbs h4{margin:0;padding:4px 10px;font-size:.75rem;color:var(--mut);background:var(--card)}
+.bar{height:6px;background:var(--card);border-radius:3px}.bar div{height:100%;background:var(--ac);border-radius:3px}
+textarea{width:100%;height:110px;font:12px monospace}
+</style></head><body><main id="app"></main>
+<script>
+const CONTACT='kamnim@usi.ch';   // e-mail address shown on the last page, e.g. 'you@usi.ch'
+const SUBMIT_URL='';// optional: endpoint that accepts a POST containing the CSV text
+
+// Four small domains; every scenario is rendered both as Python code and as plain-language rules.
+// p = [threshold, value 1, value 2, value 3]; l = names of the four parameters (used in the change request).
+const D=[
+{c:p=>['def fare(age, student):',`    if age < ${p[0]}: return ${p[1]}`,`    if student: return ${p[2]}`,`    return ${p[3]}`],
+ t:p=>[`Visitors younger than ${p[0]} pay CHF ${p[1]}.`,`Otherwise, students pay CHF ${p[2]}.`,`All other visitors pay CHF ${p[3]}.`],
+ l:['the child age limit','the child fare','the student fare','the standard fare']},
+{c:p=>['def loan_days(years, student):',`    if years >= ${p[0]}: return ${p[1]}`,`    if student: return ${p[2]}`,`    return ${p[3]}`],
+ t:p=>[`Members of at least ${p[0]} years may borrow a book for ${p[1]} days.`,`Otherwise, students may borrow a book for ${p[2]} days.`,`All other borrowers may keep a book for ${p[3]} days.`],
+ l:['the years of membership needed for the long loan period','the long loan period (days)','the student loan period (days)','the standard loan period (days)']},
+{c:p=>['def fee(days_before, member):',`    if days_before >= ${p[0]}: return ${p[1]}`,`    if member: return ${p[2]}`,`    return ${p[3]}`],
+ t:p=>[`Registrations made at least ${p[0]} days before the event cost CHF ${p[1]}.`,`Otherwise, members pay CHF ${p[2]}.`,`All other registrations cost CHF ${p[3]}.`],
+ l:['the early-bird deadline (days before the event)','the early-bird fee','the member fee','the standard fee']},
+{c:p=>['def shipping(kg, express):',`    if kg > ${p[0]}: return ${p[1]}`,`    if express: return ${p[2]}`,`    return ${p[3]}`],
+ t:p=>[`Parcels heavier than ${p[0]} kg cost CHF ${p[1]} to ship.`,`Otherwise, express parcels cost CHF ${p[2]}.`,`All other parcels cost CHF ${p[3]}.`],
+ l:['the weight limit for heavy parcels (kg)','the heavy-parcel price','the express price','the standard price']}];
+
+// Scenario = [domain, original params, index k of the requested change, requested new value, modified params].
+// Even positions are correct modifications, odd positions contain an unintended/missing/wrong change.
+const S=[
+[0,[12,5,8,10],0,14,[14,5,8,10]],
+[1,[5,28,21,14],1,35,[5,35,28,14]],
+[2,[30,40,55,70],2,50,[30,40,50,70]],
+[3,[10,25,18,9],0,15,[15,25,20,9]],
+[1,[3,30,21,14],3,10,[3,30,21,10]],
+[0,[10,4,7,12],1,5,[11,5,7,12]],
+[3,[5,20,15,8],1,24,[5,24,15,8]],
+[2,[14,35,45,60],1,30,[14,33,45,60]],
+[0,[16,6,9,12],2,10,[16,6,10,12]],
+[1,[2,21,14,7],0,3,[2,21,14,10]],
+[2,[45,50,65,80],3,90,[45,50,65,90]],
+[3,[8,30,22,12],2,25,[9,30,25,12]]];
+const PR=[[0,[18,3,6,9],1,4,[18,4,6,9]],[3,[20,30,25,10],3,12,[20,30,27,12]]]; // practice (with feedback)
+// Layout per scenario for group A (U = unified, S = side-by-side); group B gets the opposite.
+// Each group sees 3 correct + 3 incorrect modifications in each layout.
+const LA='USSUUSSUUSSU';
+const isOk=s=>s[4].every((x,j)=>x===(j===s[2]?s[3]:s[1][j]));
+
+const $=document.getElementById('app'),gid=id=>document.getElementById(id).value;
+let G=new URLSearchParams(location.search).get('g');if(G!=='A'&&G!=='B')G=Math.random()<.5?'A':'B';
+const PID='P'+Math.random().toString(36).slice(2,8).toUpperCase();
+let me={},track,trials=[],i=0,rows=[],t0=0,sw=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sw++});
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const show=h=>{$.innerHTML=h;window.scrollTo(0,0)};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ln=(sym,t,c)=>`<div class="ln ${c||''}"><i>${sym}</i><span>${esc(t)}</span></div>`;
+
+function diffHTML(a,b,l,code){
+ const k=code?'code':'';
+ if(l==='U')return `<div class="box ${k}">`+a.map((x,j)=>x===b[j]?ln('',x):ln('-',x,'del')+ln('+',b[j],'add')).join('')+'</div>';
+ const side=(arr,name,c)=>`<div class="box ${k}"><h4>${name}</h4>`+arr.map((x,j)=>ln(j+1,x,a[j]!==b[j]?c:'')).join('')+'</div>';
+ return `<div class="sbs">${side(a,'BEFORE','del')}${side(b,'AFTER','add')}</div>`;
+}
+function view(s,l){
+ const [d,o,k,nv,m]=s,code=track==='code',f=code?D[d].c:D[d].t;
+ return `<div class="card"><b>Change request:</b> Change ${D[d].l[k]} from ${o[k]} to ${nv}. Keep everything else unchanged.</div>`
+  +diffHTML(f(o),f(m),l,code)
+  +`<p><b>Does this modification implement the request without introducing any unintended changes?</b></p>`;
+}
+const yn='<p><button data-a="Yes">Yes</button><button data-a="No">No</button></p>';
+
+function welcome(){show(`<h1>Reviewing proposed changes</h1>
+<p>Thank you for taking part. This study is part of a university course project and takes about 10 minutes.</p>
+<div class="card"><p>You will see a series of <b>change requests</b>, each followed by a proposed modification of some existing material. The modification is shown as a list of changes between the "before" and "after" versions; changed lines are highlighted.</p>
+<p>For each item, decide whether the modification <b>implements the request without introducing any unintended changes</b>, and answer <b>Yes</b> or <b>No</b>. Please work as accurately and as quickly as you comfortably can. You will not be told whether your answers were correct, and the layout of the changes may vary between items.</p></div>
+<p class="mut">Participation is anonymous and voluntary; you may stop at any time by closing the page. Only your answers and response times are recorded. Please use a laptop or desktop computer.</p>
+<p><button id="go">Start</button></p>`);
+ document.getElementById('go').onclick=form}
+
+function form(){show(`<h1>About you</h1><p class="mut">Your answers are anonymous (your random ID is ${PID}).</p>
+<label>Can you comfortably read simple code (e.g. short Python functions)?</label>
+<select id="q1"><option value="">Choose…</option><option value="yes">Yes</option><option value="no">No</option></select>
+<label>Programming experience</label>
+<select id="q2"><option>None</option><option>Less than 1 year</option><option>1-3 years</option><option>More than 3 years</option></select>
+<label>How familiar are you with tools that show changes between two versions (e.g. GitHub, Word "track changes")?</label>
+<select id="q3"><option>Never used</option><option>Used a few times</option><option>Use regularly</option></select>
+<p><button id="go">Continue</button></p>`);
+ document.getElementById('go').onclick=()=>{
+  if(!gid('q1'))return alert('Please answer the first question.');
+  track=gid('q1')==='yes'?'code':'text';me={exp:gid('q2'),fam:gid('q3')};practice(0)}}
+
+function practice(n){
+ if(n>1)return start();
+ const s=PR[n],l=n?'S':'U',h=`<h1>Practice ${n+1} of 2</h1><p class="mut">Practice items are not recorded and show feedback; the real items do not.</p>`;
+ show(h+view(s,l)+yn);
+ $.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const ok=(b.dataset.a==='Yes')===isOk(s);
+  show(h+view(s,l)+`<div class="card"><b>${ok?'Correct':'Not quite'}.</b> This modification ${isOk(s)?'implements exactly the requested change.':'does not match the request exactly: it contains an unintended or missing change.'}</div><p><button id="nx">${n?'Start the study':'Next practice item'}</button></p>`);
+  document.getElementById('nx').onclick=()=>practice(n+1)})}
+
+function start(){
+ trials=shuffle(S.map((s,j)=>({n:j+1,s,l:(LA[j]==='U')===(G==='A')?'U':'S'})));
+ i=0;next()}
+
+function next(){
+ if(i>=trials.length)return end();
+ const t=trials[i];sw=0;
+ show(`<div class="bar"><div style="width:${100*i/trials.length}%"></div></div><p class="mut">Item ${i+1} of ${trials.length}</p>`+view(t.s,t.l)+yn);
+ t0=performance.now();
+ $.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const rt=Math.round(performance.now()-t0);if(rt<300)return; // ignore accidental double clicks
+  const ok=isOk(t.s),a=b.dataset.a;
+  rows.push([PID,track,G,i+1,t.n,t.s[0],t.l,ok?1:0,a,(a==='Yes')===ok?1:0,rt,sw,me.exp,me.fam,new Date().toISOString()]);
+  i++;next()})}
+
+const H='participant_id,track,group,trial,scenario,domain,layout,mod_correct,answer,response_correct,rt_ms,tab_switches,prog_experience,diff_familiarity,timestamp';
+function end(){
+ const csv=[H,...rows.map(r=>r.join(','))].join('\n');
+ if(SUBMIT_URL)fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',body:csv}).catch(()=>{});
+ show(`<h1>Thank you!</h1><p>You have finished the study. Please download your results file below${CONTACT?' and send it to <b>'+esc(CONTACT)+'</b>':''}.</p>
+<p><button id="dl">Download results file</button></p>
+<p class="mut">If the download does not work, copy this text and send it instead:</p><textarea readonly>${esc(csv)}</textarea>`);
+ document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=PID+'.csv';a.click()}}
+
+welcome();
+</script></body></html>
